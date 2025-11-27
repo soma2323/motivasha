@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Когда ты последний раз доверял себе?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html {
+            font-size: 16px; /* Базовый размер для rem */
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #e0e0e0; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+            position: relative;
+            width: 100%;
+            max-width: 100vw;
+            
+            /* === ВАШЕ ИЗОБРАЖЕНИЕ С PEXELS === */
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(26, 26, 46, 0.85)), 
+                        url('https://images.pexels.com/photos/2694344/pexels-photo-2694344.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Параллакс эффект */
+            background-repeat: no-repeat;
+        }
+        
+        /* Для мобильных: отключаем параллакс для лучшей производительности */
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+        }
+        
+        /* Мобильные стили по умолчанию */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 30px 15px;
+        }
+        
+        h1 {
+            font-size: 2rem; color: #fff; margin-bottom: 25px; text-align: center;
+            font-weight: 700; letter-spacing: -0.5px; opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            word-wrap: break-word; overflow-wrap: break-word; hyphens: auto;
+        }
+        
+        h2 {
+            font-size: 1.5rem; color: #ff6b6b; margin: 40px 0 20px;
+            text-align: center; font-weight: 600; opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+        
+        h3 {
+            font-size: 1.25rem; color: #4ecdc4; margin: 30px 0 15px;
+            font-weight: 600; padding-left: 25px; position: relative;
+        }
+        
+        h3::before {
+            content: '◆'; position: absolute; left: 0; color: #4ecdc4; 
+            font-size: 1em; top: 50%; transform: translateY(-50%);
+        }
+        
+        p {
+            font-size: 1rem; margin-bottom: 20px; color: #d0d0d0;
+            text-align: left;
+        }
+        
+        strong {
+            color: #fff; font-weight: 700;
+            background: rgba(255, 107, 107, 0.15); padding: 1px 4px; 
+            border-radius: 3px;
+        }
+        
+        hr {
+            border: none; border-top: 1px solid #333; margin: 30px 0;
+            position: relative;
+        }
+        
+        .cta-button {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; max-width: 100%; margin: 30px auto;
+            padding: 18px 25px; background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white; text-align: center; text-decoration: none; font-size: 1.1rem;
+            font-weight: 700; border-radius: 30px; border: none; cursor: pointer;
+            transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+        
+        .secondary-cta {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a3a3 100%);
+            box-shadow: 0 5px 20px rgba(78, 205, 196, 0.4);
+        }
+        
+        .highlight-box {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b; padding: 20px; margin: 25px 0;
+            border-radius: 8px;
+        }
+        
+        .final-section { 
+            text-align: center; 
+            margin-top: 50px; 
+            padding: 40px 15px; 
+            background: rgba(255, 107, 107, 0.05); 
+            border-radius: 15px; 
+        }
+        
+        .quote {
+            font-style: italic; font-size: 1.1rem; text-align: center; color: #4ecdc4;
+            margin: 30px 0; padding: 20px; position: relative;
+        }
+        
+        .quote::before {
+            content: '"'; font-size: 3em; position: absolute; top: -5px; left: 10px;
+            color: rgba(78, 205, 196, 0.3);
+        }
+
+        /* Планшеты (от 768px) */
+        @media (min-width: 768px) {
+            html { font-size: 18px; }
+            
+            .container {
+                max-width: 750px;
+                padding: 50px 30px;
+            }
+            
+            h1 { 
+                font-size: 2.5rem; 
+                margin-bottom: 35px;
+            }
+            
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+            p { font-size: 1.1rem; }
+            
+            .cta-button {
+                max-width: 450px;
+                padding: 22px 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Десктоп (от 1024px) */
+        @media (min-width: 1024px) {
+            html { font-size: 16px; }
+            
+            .container {
+                max-width: 800px;
+                padding: 60px 40px;
+            }
+            
+            h1 { 
+                font-size: 2.8rem; 
+                margin-bottom: 40px;
+                white-space: nowrap; overflow: hidden; width: 0;
+                border-right: 2px solid #ff6b6b;
+                animation: fadeInUp 1s ease forwards, typewriter 3s steps(40) 1s forwards;
+            }
+            
+            @keyframes typewriter {
+                to { width: 100%; border-color: transparent; }
+            }
+            
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            p { font-size: 1.1rem; }
+            
+            .cta-button {
+                max-width: 500px;
+                padding: 25px 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .section {
+            margin-bottom: 50px; 
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .section:nth-child(odd) { animation-delay: 0.2s; }
+        .section:nth-child(even) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ты последний раз доверял себе в...</h1>
+
+        <div class="section">
+            <p>Попробуй вспомнить. Когда ты последний раз <strong>по-настоящему</strong> доверял себе? Не надеялся. Не пытался. А <strong>знал</strong>, что если пообещал — выполнишь.</p>
+            <p>Сколько прошло? Год? Пять лет? Может, ты вообще никогда не чувствовал этого?</p>
+            <p>И вот здесь начинается боль. Тихая. Постоянная. Фоновый шум, который превратился в часть тебя.</p>
+        </div>
+
+        <div class="highlight-box">
+            <p><strong>Ты обещаешь себе встать раньше.</strong> Не встаёшь.</p>
+            <p><strong>Ты обещаешь себе начать.</strong> Откладываешь.</p>
+            <p><strong>Ты обещаешь себе быть лучше.</strong> Остаёшься прежним.</p>
+        </div>
+
+        <div class="section">
+            <p>И каждый раз, когда ты предаёшь себя, что-то внутри <strong>ломается</strong>. Не громко. Почти незаметно. Просто маленькая трещина в фундаменте.</p>
+            <p>Но через год? Тысячи трещин. И ты уже не знаешь, можешь ли рассчитывать на себя.</p>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3>Вот что никто не говорит тебе про успех</h3>
+            <p>Люди говорят: <em>"Будь дисциплинированным". "Держи себя в руках". "Просто делай".</em></p>
+            <p>Как будто это так просто.</p>
+            <p>Но вот правда: <strong>проблема не в том, что ты слабый</strong>. Проблема в том, что тебя учили воевать с собой. И ты проигрываешь эту войну. Каждый день.</p>
+            <p>Ты просыпаешься как боксёр, который вышел на ринг против себя же. И к обеду ты уже измотан. К вечеру ты сдаёшься. А завтра — всё заново.</p>
+            <p>Месяц. Год. Десять лет этой войны.</p>
+            <p>И никто не сказал тебе главного: <strong>воля — это не война</strong>. Воля — это согласие.</p>
+        </div>
+
+        <button class="cta-button pulse" onclick="window.open('https://boosty.to/silaup_inuk_1171/posts/f393d3c4-f516-4af4-878d-31374edbf486?share=post_link', '_blank')">
+            Начать сегодня
+        </button>
+
+        <hr>
+
+        <div class="section">
+            <h3>Две версии завтра</h3>
+            <p><strong>Версия первая.</strong> Через год ты всё там же. Те же обещания себе по утрам. Та же вина по вечерам. Та же иллюзия, что <em>"со следующего понедельника начну"</em>.</p>
+            <p>Ты всё ещё ищешь мотивацию. Всё ещё смотришь видео про успех. Всё ещё надеешься, что однажды проснёшься другим человеком.</p>
+            <p>Но правда в том, что <strong>ты не станешь другим</strong>. Потому что каждый день ты делаешь микро-выборы в сторону старого себя.</p>
+            
+            <div class="highlight-box">
+                <p>Телефон вместо работы.</p>
+                <p>Кровать вместо пробежки.</p>
+                <p>Отложить вместо сделать.</p>
+            </div>
+
+            <p>Ещё год. Ещё пять. И в какой-то момент ты понимаешь: всё это время ты мог бы быть совсем другим человеком.</p>
+            <p>Но время нельзя вернуть.</p>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3><span style="color: #4ecdc4;">Версия вторая</span></h3>
+            <p>Через год ты не узнаёшь себя.</p>
+            <p>Не потому, что случилось что-то большое. Никакой драмы. Никаких подвигов.</p>
+            <p>Просто ты начал держать маленькие обещания. Встал вовремя. Написал 100 слов. Сделал звонок. Потренировался 10 минут.</p>
+            <p>Маленькие вещи. Каждый день.</p>
+            <p>И через месяц ты заметил: ты больше не в войне с собой. Ты <strong>доверяешь себе</strong>. Не надеешься. Знаешь.</p>
+            <p>Через три месяца: люди начали тебе доверять. Потому что ты держишь слово. Не только с другими. С собой.</p>
+            <p>Через год: ты спокоен. Не потому, что у тебя всё получается. Просто потому, что ты знаешь: если пообещал — выполнишь.</p>
+            <p>И вот это знание? <strong>Это и есть свобода</strong>.</p>
+        </div>
+
+        <button class="cta-button secondary-cta" onclick="window.open('https://boosty.to/silaup_inuk_1171/posts/f393d3c4-f516-4af4-878d-31374edbf486?share=post_link', '_blank')">
+            Выбрать версию два
+        </button>
+
+        <hr>
+
+        <div class="section">
+            <h3>Вопрос не в том <em>"как"</em>. Вопрос в том <strong>"сколько ещё"</strong></h3>
+            <p>Ты знаешь, что нужно делать.</p>
+            <p>Вставать раньше. Работать над важным. Меньше отвлекаться. Больше делать.</p>
+            <p><strong>Проблема не в знании</strong>. Проблема в том, что ты не делаешь.</p>
+            <p>И вот настоящий вопрос: сколько ещё дней ты собираешься жить в этом цикле?</p>
+            
+            <div class="highlight-box">
+                <p>Просыпаться с обещанием.</p>
+                <p>Засыпать с виной.</p>
+                <p>Надеяться, что завтра будет по-другому.</p>
+            </div>
+
+            <p>Неделя? Месяц? Год? Десять лет?</p>
+            <p>Потому что вот что происходит: <strong>каждый день, который ты откладываешь, делает следующий день сложнее</strong>.</p>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3>Секрет, который знают только те, кто уже на другой стороне</h3>
+            <p>Есть люди, которые держат слово. Которые спокойны. Которые не мечтают о дисциплине — они её <strong>живут</strong>.</p>
+            <p>И вот что они знают, а ты — нет:</p>
+            <p><strong>Воля — это не героизм</strong>. Это маленькие кирпичи.</p>
+            
+            <div class="highlight-box">
+                <p>Один маленький выбор утром.</p>
+                <p>Один маленький выбор днём.</p>
+                <p>Один маленький выбор вечером.</p>
+            </div>
+
+            <p>Через месяц — 90 кирпичей. Через год — 1095 кирпичей. Через пять лет — <strong>5475 кирпичей</strong>.</p>
+            <p>Это не стена. Это крепость.</p>
+        </div>
+
+        <hr>
+
+        <div class="section">
+            <h3>Что отличает тех, кто изменился, от тех, кто остался</h3>
+            <p>Разница не в таланте. Не в удаче. Не в условиях.</p>
+            <p><strong>Разница в одном моменте</strong>.</p>
+            <p>Момент, когда человек перестал надеяться и <strong>начал делать</strong>.</p>
+            <p>Не большое. Маленькое. Не завтра. Сегодня. Не "когда буду готов". Сейчас.</p>
+            <p>И вот этот момент? <strong>Он или происходит, или нет</strong>.</p>
+        </div>
+
+        <button class="cta-button pulse" onclick="window.open('https://boosty.to/silaup_inuk_1171/posts/f393d3c4-f516-4af4-878d-31374edbf486?share=post_link', '_blank')">
+            Это мой момент
+        </button>
+
+        <hr>
+
+        <div class="section">
+            <h3>Вот чего ты не видишь (но скоро увидишь)</h3>
+            <p>Когда ты начинаешь держать маленькие обещания, происходит эффект домино.</p>
+            <p><strong>Первая неделя:</strong> Ты замечаешь, что стал спокойнее. Не драматично. Просто меньше фонового шума в голове.</p>
+            <p><strong>Первый месяц:</strong> Люди вокруг начинают тебя замечать. Не то чтобы ты сильно изменился внешне. Но что-то в энергии стало другим.</p>
+            <p><strong>Три месяца:</strong> Ты понимаешь, что уже не тот человек, который начинал. Ты можешь рассчитывать на себя. Это знание меняет всё.</p>
+            <p><strong>Полгода:</strong> То, что казалось сложным, стало привычкой. Ты делаешь это автоматически. Без усилий.</p>
+            <p><strong>Год:</strong> Ты не узнаёшь себя. Не потому, что стал супергероем. Просто потому, что стал <strong>собой настоящим</strong>. Тем, кем всегда мог быть.</p>
+        </div>
+
+        <hr>
+
+        <div class="final-section">
+            <h2>Последнее</h2>
+            <p>Ты знаешь, что будет, если ты не начнёшь.</p>
+            <p>Завтра будет как вчера. Через год — как сейчас. Через пять лет ты будешь жалеть, что не начал пять лет назад.</p>
+            <p>Но ты также знаешь, что будет, если начнёшь.</p>
+            <p>Маленькие кирпичи. Тихая трансформация. Спокойствие. Доверие. <strong>Свобода</strong>.</p>
+            <p>Выбор за тобой. Не завтра. Сейчас.</p>
+            <p>Потому что сейчас — это единственное время, которое у тебя есть.</p>
+
+            <button class="cta-button pulse" onclick="window.open('https://boosty.to/silaup_inuk_1171/posts/f393d3c4-f516-4af4-878d-31374edbf486?share=post_link', '_blank')" style="margin-top: 40px; font-size: 1.3rem;">
+                ВЫБИРАЮ
+            </button>
+
+            <div class="quote">
+                <p>Не потому, что должен. Потому что можешь.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления секций при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { 
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
